@@ -1,0 +1,103 @@
+# Checks that the installation instructions in the README still work.
+# Runs when the instructions or the dependencies change, and once a week: new releases of a dependency
+# can break the installation without any change in this repository.
+name: install-check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - pyproject.toml
+      - uv.lock
+      - check_installation.py
+      - .github/workflows/install-check.yml
+  pull_request:
+    paths:
+      - README.md
+      - pyproject.toml
+      - uv.lock
+      - check_installation.py
+      - .github/workflows/install-check.yml
+  schedule:
+    - cron: "17 5 * * 1"  # Mondays, 05:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: install-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, python: "3.11"}
+          - {os: ubuntu-24.04, python: "3.10"}
+          - {os: windows-latest, python: "3.11"}
+          - {os: macos-15, python: "3.11"}  # Apple Silicon
+    defaults:
+      run:
+        shell: ${{ startsWith(matrix.os, 'windows') && 'pwsh' || 'bash' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # README step 1: system libraries
+      - name: System libraries (Linux)
+        if: startsWith(matrix.os, 'ubuntu')
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libcairo2 libpango-1.0-0 libpangocairo-1.0-0
+
+      - name: System libraries (macOS, Apple Silicon)
+        if: startsWith(matrix.os, 'macos')
+        run: |
+          brew install cairo pango
+          echo "DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib" >> "$GITHUB_ENV"
+
+      - name: System libraries (Windows, MSYS2)
+        if: startsWith(matrix.os, 'windows')
+        run: |
+          C:\msys64\usr\bin\pacman.exe -Sy --noconfirm --needed mingw-w64-x86_64-pango
+          "WEASYPRINT_DLL_DIRECTORIES=C:\msys64\mingw64\bin" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      # uv, installed the way its documentation describes
+      - name: Install uv (Linux, macOS)
+        if: ${{ !startsWith(matrix.os, 'windows') }}
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install uv (Windows)
+        if: startsWith(matrix.os, 'windows')
+        run: |
+          powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+          "$env:USERPROFILE\.local\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      # README steps 2 and 3
+      - name: Install the tutorials and check the installation (Linux, macOS)
+        if: ${{ !startsWith(matrix.os, 'windows') }}
+        run: |
+          uv venv .venv
+          source .venv/bin/activate
+          uv pip install -e .
+          python check_installation.py
+
+      - name: Install the tutorials and check the installation (Windows)
+        if: startsWith(matrix.os, 'windows')
+        run: |
+          uv venv .venv
+          .venv\Scripts\activate
+          uv pip install -e .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:Path += ";C:\msys64\mingw64\bin"  # the README adds this folder to the user's PATH
+          python check_installation.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

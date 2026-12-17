@@ -37,7 +37,7 @@ classifiers = [
 
 # Project Dependencies
 # ====================
-requires-python = ">=3.10,<=3.12"
+requires-python = ">=3.10,<3.12"
 dependencies = [
     "numpy>=1.21.0,<2.0",
     "matplotlib>=3.4.0",
@@ -52,13 +52,18 @@ dependencies = [
     "shap>=0.42.0",
     "captum>=0.6.0",
     "exmol>=2.1.0",
-    "myerson[explain]",
     "graph_attention_student>=1.1.0",
     "zorrito>=0.3.0",
     # Molecular representation
     "selfies>=2.1.0",
     # Utility dependencies
     "scikit-learn>=1.0.0",
+    # numba (pulled in by shap and umap-learn) and its llvmlite stopped shipping pre-built packages
+    # for Intel Macs after numba 0.62; without this limit the installation tries to compile llvmlite there.
+    "numba<0.63",
+    # Windows only: the newest release of this indirect dependency (2.3.0.post1) was published without
+    # pre-built packages, so installing it would require a C++ compiler. 2.3.0 has them.
+    "winrt-windows-foundation-interop!=2.3.0.post1; sys_platform == 'win32'",
     "jupyterlab>=4.0.0",
 ]
 
@@ -117,4 +122,3 @@ files = [
 
 [tool.uv.sources]
 vgd-counterfactuals = { git = "https://github.com/the16thpythonist/vgd_counterfactuals" }
-myerson = { git = "https://github.com/kochgroup/myerson" }
