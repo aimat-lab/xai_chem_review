@@ -1,0 +1,32 @@
+{
+ "name": "tutorial2_gnn",
+ "description": "SimpleRegressor (GINE GNN, 128 hidden units, dense units [128, 64, 32]) trained on AqSolDB, Tutorial 2",
+ "epochs": 150,
+ "training_seconds": 327.4,
+ "device": "NVIDIA GeForce RTX 2060",
+ "created": "2026-12-16",
+ "split_fingerprint": "7dd11529fbbc99c2",
+ "n_train": 7909,
+ "n_test": 1978,
+ "versions": {
+  "torch": "2.5.0",
+  "pytorch-lightning": "2.6.0",
+  "lightning": "2.6.0",
+  "torch-geometric": "2.6.1",
+  "graph-attention-student": "1.1.0"
+ },
+ "settings": {
+  "input_dim": 12,
+  "edge_dim": 6,
+  "hidden_units": 128,
+  "edge_units": 64,
+  "dense_units": [
+   128,
+   64,
+   32
+  ],
+  "output_dim": 1,
+  "learning_rate": 0.0005
+ },
+ "test_r2": 0.8712
+}

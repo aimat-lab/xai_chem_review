@@ -1,0 +1,111 @@
+{
+ "name": "tutorial4_ensemble",
+ "description": "Deep ensemble of 10 mean-variance GNNs (75 epochs each) trained on AqSolDB, Tutorial 4",
+ "epochs": 75,
+ "training_seconds": 3222.7,
+ "device": "NVIDIA GeForce RTX 2060",
+ "created": "2026-12-16",
+ "split_fingerprint": "f99f91e8c681feca",
+ "n_train": 8818,
+ "n_test": 2204,
+ "versions": {
+  "torch": "2.5.0",
+  "pytorch-lightning": "2.6.0",
+  "lightning": "2.6.0",
+  "torch-geometric": "2.6.1",
+  "graph-attention-student": "1.1.0"
+ },
+ "ensemble_size": 10,
+ "config": {
+  "ENSEMBLE_SIZE": 10,
+  "EPOCH_COUNT": 75,
+  "BATCH_SIZE_MEAN": 32,
+  "BATCH_SIZE_JITTER": 24,
+  "LR_MEAN": 0.001,
+  "LR_LOG_JITTER": 0.5,
+  "HIDDEN_DIM": 64,
+  "N_CONV_LAYERS": 3,
+  "ACTIVATION_CHOICES": [
+   "relu",
+   "leaky_relu",
+   "elu",
+   "tanh",
+   "softplus"
+  ],
+  "GRAD_CLIP_VAL": 50.0
+ },
+ "member_hparams": [
+  {
+   "seed": 511616025,
+   "batch_size": 28,
+   "learning_rate": 0.001005809550857995,
+   "activation": "softplus"
+  },
+  {
+   "seed": 440821892,
+   "batch_size": 22,
+   "learning_rate": 0.0024820306178947055,
+   "activation": "softplus"
+  },
+  {
+   "seed": 1806527458,
+   "batch_size": 44,
+   "learning_rate": 0.001116378476610488,
+   "activation": "tanh"
+  },
+  {
+   "seed": 1894488586,
+   "batch_size": 23,
+   "learning_rate": 0.000318078885564993,
+   "activation": "relu"
+  },
+  {
+   "seed": 475609845,
+   "batch_size": 26,
+   "learning_rate": 0.0020737736545550275,
+   "activation": "tanh"
+  },
+  {
+   "seed": 49344153,
+   "batch_size": 51,
+   "learning_rate": 0.0009778826376787525,
+   "activation": "elu"
+  },
+  {
+   "seed": 902908032,
+   "batch_size": 33,
+   "learning_rate": 0.0005643039675503824,
+   "activation": "elu"
+  },
+  {
+   "seed": 1616387274,
+   "batch_size": 55,
+   "learning_rate": 0.0010317810485785072,
+   "activation": "relu"
+  },
+  {
+   "seed": 1461983573,
+   "batch_size": 13,
+   "learning_rate": 0.0011414332960149143,
+   "activation": "elu"
+  },
+  {
+   "seed": 1235240924,
+   "batch_size": 37,
+   "learning_rate": 0.0004374096446323889,
+   "activation": "softplus"
+  }
+ ],
+ "members": [
+  "tutorial4_ensemble/member_0",
+  "tutorial4_ensemble/member_1",
+  "tutorial4_ensemble/member_2",
+  "tutorial4_ensemble/member_3",
+  "tutorial4_ensemble/member_4",
+  "tutorial4_ensemble/member_5",
+  "tutorial4_ensemble/member_6",
+  "tutorial4_ensemble/member_7",
+  "tutorial4_ensemble/member_8",
+  "tutorial4_ensemble/member_9"
+ ]
+}

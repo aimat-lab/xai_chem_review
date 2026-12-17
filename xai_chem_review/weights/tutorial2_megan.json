@@ -1,0 +1,67 @@
+{
+ "name": "tutorial2_megan",
+ "description": "MEGAN regression model (2 explanation channels, importance_offset 1.0) trained on AqSolDB, Tutorial 2",
+ "epochs": 150,
+ "training_seconds": 1478.7,
+ "device": "NVIDIA GeForce RTX 2060",
+ "created": "2026-12-16",
+ "split_fingerprint": "7dd11529fbbc99c2",
+ "n_train": 7909,
+ "n_test": 1978,
+ "versions": {
+  "torch": "2.5.0",
+  "pytorch-lightning": "2.6.0",
+  "lightning": "2.6.0",
+  "torch-geometric": "2.6.1",
+  "graph-attention-student": "1.1.0"
+ },
+ "settings": {
+  "node_dim": 10,
+  "edge_dim": 4,
+  "units": [
+   128,
+   128,
+   128
+  ],
+  "hidden_units": 128,
+  "encoder_dropout_rate": 0.0,
+  "layer_version": "v2",
+  "importance_units": [],
+  "importance_offset": 1.0,
+  "importance_target": "node",
+  "projection_units": [
+   64,
+   128
+  ],
+  "normalize_embedding": false,
+  "attention_aggregation": "max",
+  "fidelity_factor": 0.1,
+  "contrastive_factor": 0.0,
+  "contrastive_noise": 0.1,
+  "contrastive_temp": 1.0,
+  "contrastive_beta": 1.0,
+  "contrastive_tau": 0.1,
+  "contrastive_units": 1028,
+  "final_units": [
+   128,
+   64,
+   1
+  ],
+  "final_dropout_rate": 0.0,
+  "num_channels": 2,
+  "prediction_mode": "regression",
+  "regression_reference": 0.0,
+  "regression_margin": 0.0,
+  "label_smoothing": 0.0,
+  "class_weights": null,
+  "output_norm": null,
+  "variance_units": [
+   32,
+   16,
+   1
+  ],
+  "nll_beta": 0.5,
+  "mve_active": false
+ },
+ "test_r2": 0.8331
+}
