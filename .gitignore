@@ -155,3 +155,8 @@ qrcodes/
 # Local agent / MCP config
 .mcp.json
 CLAUDE.md
+# Private review feedback (emails, annotated notebook copies) - never push
+feedback/
+
+# Cached model weights written by the solution notebooks (regenerated on first run)
+_solutions/cache/

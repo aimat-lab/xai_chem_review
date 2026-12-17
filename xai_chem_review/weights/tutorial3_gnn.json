@@ -2,9 +2,9 @@
  "name": "tutorial3_gnn",
  "description": "SolubilityGNN (3 GINE layers of 128 units, dense units [64, 32]) trained on AqSolDB, Tutorial 3",
  "epochs": 30,
- "training_seconds": 122.9,
+ "training_seconds": 106.5,
  "device": "NVIDIA GeForce RTX 2060",
- "created": "2026-12-16",
+ "created": "2026-12-17",
  "split_fingerprint": "950392873de39ff8",
  "n_train": 8817,
  "n_test": 2205,
@@ -30,5 +30,5 @@
   "output_dim": 1,
   "learning_rate": 0.0001
  },
- "test_r2": 0.573
+ "test_r2": 0.575
 }

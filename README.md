@@ -85,6 +85,10 @@ jupyter lab
 
 </details>
 
+## Exercise Solutions
+
+Worked solutions to the exercises of Tutorials 1 to 4 are provided as notebooks in the [`_solutions/`](_solutions/) folder. Please try each exercise yourself before looking at its solution.
+
 ## Changelog
 
 ### 0.1.0 - Initial version
